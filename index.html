@@ -1,0 +1,113 @@
+02.03 14.10
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Ninidepoo </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 360px;
+    }
+    h1 { color: #ff5fa2; }
+    button {
+      background: #ff5fa2;
+      border: none;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    .progress {
+      height: 16px;
+      background: #ffe3f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #ff5fa2;
+      transition: width 0.3s;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="screen1">
+  <h1>Hai Ninidepoo </h1>
+  <p>Ada hadiah kecil nih…<br>tap layarnya yaa </p>
+  <button id="mulaiBtn">Mulai ✨</button>
+</div>
+
+<div class="box hidden" id="screen2">
+  <h1>Tap 10x </h1>
+  <p>Biar hadiahnya kebuka~</p>
+  <button id="tapBtn">Tap </button>
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+</div>
+
+<div class="box hidden" id="screen3">
+  <h1> Selamat Ulang Tahun </h1>
+  <p>
+    Ninidepoo 🤍<br><br>
+    Semoga hari ini kamu ngerasa disayang,
+    dihargai, dan ditemenin sama hal-hal baik.
+    Jangan pernah ngerasa sendirian yaa…
+    kamu itu berarti banget <br><br>
+    Tetap jadi Ninidepoo yang lucu,
+    manis, dan bikin orang sekitar nyaman 
+  </p>
+  <p><i>— dari sahabatmu </i></p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let count = 0;
+
+  const mulaiBtn = document.getElementById("mulaiBtn");
+  const tapBtn = document.getElementById("tapBtn");
+  const screen1 = document.getElementById("screen1");
+  const screen2 = document.getElementById("screen2");
+  const screen3 = document.getElementById("screen3");
+  const bar = document.getElementById("bar");
+
+  mulaiBtn.addEventListener("click", function () {
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+  });
+
+  tapBtn.addEventListener("click", function () {
+    count++;
+    bar.style.width = (count * 10) + "%";
+    if (count >= 10) {
+      screen2.classList.add("hidden");
+      screen3.classList.remove("hidden");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
